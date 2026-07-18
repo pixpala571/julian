@@ -363,6 +363,86 @@ main {
 }
 
 /* ============================================
+   ADMIN — LOGIN
+   ============================================ */
+#login-screen {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
+}
+
+.login-card {
+  max-width: 360px;
+  width: 100%;
+}
+
+/* ============================================
+   ADMIN — DASHBOARD
+   ============================================ */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .4rem;
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: .5rem;
+}
+
+.small-btn {
+  padding: .5rem 1rem;
+  font-size: .85rem;
+  margin-top: 0;
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  box-shadow: none;
+}
+
+.ghost-btn:hover {
+  background: var(--bg-alt);
+  color: var(--text-bright);
+  box-shadow: none;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: .8rem;
+  margin-top: .8rem;
+}
+
+.stat-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--green);
+  font-family: 'Courier New', monospace;
+}
+
+.stat-label {
+  margin-top: .3rem;
+  font-size: .78rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+/* ============================================
    FOOTER
    ============================================ */
 footer {

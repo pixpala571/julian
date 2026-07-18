@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administration — OSINT Toolkit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1><span class="mono">&gt;_</span> Administration</h1>
+      <p class="subtitle">Statistiques et ressources avancées</p>
+    </div>
+  </header>
+
+  <div class="ethics-banner">
+    🔒 Page privée non répertoriée. Le mot de passe n'est vérifié que côté navigateur (comparaison de hash) — c'est une simple dissuasion, pas une sécurité forte : toute personne connaissant l'URL et inspectant le code peut potentiellement contourner ce contrôle.
+  </div>
+
+  <main>
+    <section id="login-screen">
+      <div class="card login-card">
+        <h2>Connexion</h2>
+        <div class="input-group">
+          <label>Mot de passe</label>
+          <input type="password" id="admin-password" autocomplete="off" />
+        </div>
+        <button class="calc-btn" id="admin-login-btn">Déverrouiller</button>
+        <div class="result" id="login-error"></div>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" style="display:none">
+      <div class="card">
+        <div class="dashboard-header">
+          <h2>Statistiques du site</h2>
+          <div class="dashboard-actions">
+            <button class="calc-btn small-btn" id="refresh-stats-btn">Actualiser</button>
+            <button class="calc-btn small-btn ghost-btn" id="admin-logout-btn">Verrouiller</button>
+          </div>
+        </div>
+        <p class="hint">Compteurs anonymes (aucune donnée personnelle ni adresse IP collectée), incrémentés depuis le navigateur des visiteurs à chaque usage réel d'un outil.</p>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Ressources OSINT avancées</h2>
+        <p class="hint">Sélection réservée : outils et bases de données plus poussés que l'annuaire public.</p>
+        <div id="ressources-avancees"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>OSINT Toolkit &mdash; Administration</p>
+  </footer>
+
+  <script src="stats.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

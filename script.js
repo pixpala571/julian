@@ -18,6 +18,8 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
+if (typeof trackEvent === 'function') trackEvent('visite');
+
 /* ============================================
    PSEUDONYMES — génération de liens de profil
    ============================================ */
@@ -55,6 +57,7 @@ function genererLiensPseudo() {
   const container = document.getElementById('pseudo-result');
   container.innerHTML = '';
   if (!input) return;
+  trackEvent('pseudo');
   const encoded = encodeURIComponent(input);
   PLATEFORMES.forEach((p) => {
     const a = document.createElement('a');
@@ -97,6 +100,7 @@ function construireDork() {
     box.textContent = 'Renseignez au moins un champ pour construire une requête.';
     return;
   }
+  trackEvent('dork');
   const encoded = encodeURIComponent(query);
   box.className = 'result show success';
   box.innerHTML =
@@ -125,6 +129,7 @@ function rechercheImageInversee() {
   const container = document.getElementById('img-url-result');
   container.innerHTML = '';
   if (!url) return;
+  trackEvent('image');
   const encoded = encodeURIComponent(url);
   const moteurs = [
     { nom: 'Google Lens', href: `https://lens.google.com/uploadbyurl?url=${encoded}` },
@@ -283,6 +288,7 @@ function analyserExif(event) {
       }
       box.className = lignes.length ? 'result show success' : 'result show error';
       box.textContent = lignes.length ? lignes.join('\n') : "Fichier EXIF présent mais aucune donnée exploitable détectée.";
+      if (lignes.length) trackEvent('exif');
     } catch (e) {
       box.className = 'result show error';
       box.textContent = "Impossible d'analyser ce fichier : " + e.message;
@@ -321,6 +327,7 @@ async function lookupIp() {
     ];
     box.className = 'result show success';
     box.textContent = lignes.join('\n');
+    trackEvent('ip');
   } catch (e) {
     box.className = 'result show error';
     box.textContent = "Échec de la requête réseau. Réessayez plus tard, ou consultez manuellement : https://ipinfo.io/" + encodeURIComponent(ip);
@@ -361,6 +368,7 @@ async function lookupDomain() {
     }
     box.className = 'result show success';
     box.textContent = lignes.join('\n') + `\n\n→ Fiche complète : https://who.is/whois/${encodeURIComponent(domain)}`;
+    trackEvent('domaine');
   } catch (e) {
     box.className = 'result show error';
     box.textContent = `Recherche RDAP indisponible pour ce domaine.\n→ Consultez manuellement : https://who.is/whois/${encodeURIComponent(domain)}`;
