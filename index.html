@@ -3,268 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculateur de Probabilités</title>
+  <title>OSINT Toolkit — Recherche en sources ouvertes</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <h1>Calculateur de Probabilités</h1>
-      <p class="subtitle">Outils mathématiques pour l'analyse probabiliste</p>
+      <h1><span class="mono">&gt;_</span> OSINT Toolkit</h1>
+      <p class="subtitle">Outils de recherche en sources ouvertes (Open Source Intelligence)</p>
     </div>
   </header>
 
+  <div class="ethics-banner">
+    ⚠️ À usage légal et éthique uniquement : ces outils n'interrogent que des sources publiques. Aucune donnée n'est collectée ni transmise à un tiers autre que le service que vous consultez directement dans votre navigateur. Ne les utilisez jamais pour harceler, traquer ou nuire à une personne — respectez le RGPD et la vie privée d'autrui.
+  </div>
+
   <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="simple">Probabilité Simple</button>
-    <button class="tab-btn" data-tab="combinatoire">Combinatoire</button>
-    <button class="tab-btn" data-tab="binomiale">Loi Binomiale</button>
-    <button class="tab-btn" data-tab="normale">Loi Normale</button>
-    <button class="tab-btn" data-tab="conditionnelle">Prob. Conditionnelle</button>
-    <button class="tab-btn" data-tab="bayes">Théorème de Bayes</button>
+    <button class="tab-btn active" data-tab="pseudo">Pseudonymes</button>
+    <button class="tab-btn" data-tab="dorks">Google Dorks</button>
+    <button class="tab-btn" data-tab="images">Images</button>
+    <button class="tab-btn" data-tab="reseau">IP &amp; Domaine</button>
+    <button class="tab-btn" data-tab="annuaire">Annuaire d'outils</button>
   </nav>
 
   <main>
-    <!-- PROBABILITE SIMPLE -->
-    <section class="tab-content active" id="tab-simple">
+    <!-- PSEUDONYMES -->
+    <section class="tab-content active" id="tab-pseudo">
       <div class="card">
-        <h2>Probabilité Simple</h2>
-        <p class="formula">P(A) = Nombre de cas favorables / Nombre de cas possibles</p>
+        <h2>Recherche de pseudonyme</h2>
+        <p class="hint">Génère les liens de profil probables pour un pseudo sur ~25 plateformes. Chaque lien s'ouvre dans un nouvel onglet pour vérification manuelle — aucune requête automatique n'est faite en votre nom.</p>
         <div class="input-group">
-          <label>Nombre de cas favorables</label>
-          <input type="number" id="s-favorables" min="0" value="3" />
+          <label>Pseudonyme à rechercher</label>
+          <input type="text" id="pseudo-input" placeholder="ex: johndoe" autocomplete="off" />
         </div>
-        <div class="input-group">
-          <label>Nombre de cas possibles</label>
-          <input type="number" id="s-possibles" min="1" value="10" />
-        </div>
-        <button class="calc-btn" onclick="calcSimple()">Calculer</button>
-        <div class="result" id="s-result"></div>
-      </div>
-
-      <div class="card">
-        <h2>Complémentaire &amp; Unions</h2>
-        <p class="formula">P(A') = 1 - P(A) &nbsp;|&nbsp; P(A∪B) = P(A) + P(B) - P(A∩B)</p>
-        <div class="input-row">
-          <div class="input-group">
-            <label>P(A)</label>
-            <input type="number" id="c-pa" min="0" max="1" step="0.01" value="0.4" />
-          </div>
-          <div class="input-group">
-            <label>P(B)</label>
-            <input type="number" id="c-pb" min="0" max="1" step="0.01" value="0.3" />
-          </div>
-          <div class="input-group">
-            <label>P(A∩B)</label>
-            <input type="number" id="c-pab" min="0" max="1" step="0.01" value="0.1" />
-          </div>
-        </div>
-        <button class="calc-btn" onclick="calcCompl()">Calculer</button>
-        <div class="result" id="c-result"></div>
+        <button class="calc-btn" onclick="genererLiensPseudo()">Générer les liens</button>
+        <div class="link-grid" id="pseudo-result"></div>
       </div>
     </section>
 
-    <!-- COMBINATOIRE -->
-    <section class="tab-content" id="tab-combinatoire">
+    <!-- GOOGLE DORKS -->
+    <section class="tab-content" id="tab-dorks">
       <div class="card">
-        <h2>Arrangements &amp; Combinaisons</h2>
-        <div class="input-row">
-          <div class="input-group">
-            <label>n (total)</label>
-            <input type="number" id="co-n" min="0" value="10" />
-          </div>
-          <div class="input-group">
-            <label>k (choisis)</label>
-            <input type="number" id="co-k" min="0" value="3" />
-          </div>
-        </div>
-        <button class="calc-btn" onclick="calcCombinato()">Calculer</button>
-        <div class="result" id="co-result"></div>
-      </div>
-
-      <div class="card">
-        <h2>Factorielle</h2>
+        <h2>Constructeur de requêtes avancées (dorks)</h2>
+        <p class="hint">Combine des opérateurs de recherche avancés pour affiner une requête. À utiliser uniquement sur des domaines que vous êtes autorisé à auditer, ou pour de la veille/recherche légitime.</p>
         <div class="input-group">
-          <label>n</label>
-          <input type="number" id="fa-n" min="0" max="170" value="5" />
+          <label>Mots-clés</label>
+          <input type="text" id="dork-keywords" placeholder="ex: rapport confidentiel" />
         </div>
-        <button class="calc-btn" onclick="calcFacto()">Calculer n!</button>
-        <div class="result" id="fa-result"></div>
-      </div>
-    </section>
-
-    <!-- LOI BINOMIALE -->
-    <section class="tab-content" id="tab-binomiale">
-      <div class="card">
-        <h2>Loi Binomiale B(n, p)</h2>
-        <p class="formula">P(X = k) = C(n,k) × p<sup>k</sup> × (1-p)<sup>n-k</sup></p>
         <div class="input-row">
           <div class="input-group">
-            <label>n (essais)</label>
-            <input type="number" id="bi-n" min="1" max="1000" value="10" />
+            <label>site:</label>
+            <input type="text" id="dork-site" placeholder="ex: exemple.com" />
           </div>
           <div class="input-group">
-            <label>p (probabilité)</label>
-            <input type="number" id="bi-p" min="0" max="1" step="0.01" value="0.5" />
+            <label>filetype:</label>
+            <input type="text" id="dork-filetype" placeholder="ex: pdf" />
+          </div>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>intitle:</label>
+            <input type="text" id="dork-intitle" placeholder="ex: index of" />
           </div>
           <div class="input-group">
-            <label>k (succès)</label>
-            <input type="number" id="bi-k" min="0" value="5" />
+            <label>inurl:</label>
+            <input type="text" id="dork-inurl" placeholder="ex: admin" />
           </div>
         </div>
         <div class="input-group">
-          <label>Calculer</label>
-          <select id="bi-type">
-            <option value="exact">P(X = k) — exact</option>
-            <option value="le">P(X ≤ k) — au plus k</option>
-            <option value="ge">P(X ≥ k) — au moins k</option>
-            <option value="lt">P(X &lt; k) — strictement moins</option>
-            <option value="gt">P(X &gt; k) — strictement plus</option>
-          </select>
+          <label>Exclure ces termes</label>
+          <input type="text" id="dork-exclude" placeholder="ex: exemple, démo" />
         </div>
-        <button class="calc-btn" onclick="calcBinomiale()">Calculer</button>
-        <div class="result" id="bi-result"></div>
-        <canvas id="bi-chart" height="200"></canvas>
+        <button class="calc-btn" onclick="construireDork()">Construire la requête</button>
+        <div class="result" id="dork-result"></div>
+      </div>
+
+      <div class="card">
+        <h2>Modèles courants</h2>
+        <p class="hint">Cliquez pour pré-remplir le formulaire ci-dessus.</p>
+        <div class="preset-grid">
+          <button class="preset-btn" data-site="" data-filetype="pdf" data-intitle="" data-inurl="" data-keywords="rapport">Documents PDF publics</button>
+          <button class="preset-btn" data-site="" data-filetype="" data-intitle="index of" data-inurl="" data-keywords="">Répertoires ouverts</button>
+          <button class="preset-btn" data-site="" data-filetype="" data-intitle="login" data-inurl="admin" data-keywords="">Pages de connexion admin</button>
+          <button class="preset-btn" data-site="" data-filetype="env" data-intitle="" data-inurl="" data-keywords="DB_PASSWORD">Fichiers de config exposés</button>
+          <button class="preset-btn" data-site="pastebin.com" data-filetype="" data-intitle="" data-inurl="" data-keywords="">Fuites sur Pastebin</button>
+          <button class="preset-btn" data-site="linkedin.com/in" data-filetype="" data-intitle="" data-inurl="" data-keywords="">Profils LinkedIn</button>
+        </div>
       </div>
     </section>
 
-    <!-- LOI NORMALE -->
-    <section class="tab-content" id="tab-normale">
+    <!-- IMAGES -->
+    <section class="tab-content" id="tab-images">
       <div class="card">
-        <h2>Loi Normale N(μ, σ²)</h2>
-        <p class="formula">f(x) = (1 / (σ√(2π))) × e<sup>-½((x-μ)/σ)²</sup></p>
-        <div class="input-row">
-          <div class="input-group">
-            <label>μ (moyenne)</label>
-            <input type="number" id="no-mu" step="any" value="0" />
-          </div>
-          <div class="input-group">
-            <label>σ (écart-type)</label>
-            <input type="number" id="no-sigma" step="any" min="0.0001" value="1" />
-          </div>
-        </div>
+        <h2>Recherche d'image inversée</h2>
+        <p class="hint">Si l'image est déjà en ligne, collez son URL directe pour lancer une recherche inversée sur plusieurs moteurs.</p>
         <div class="input-group">
-          <label>Type de calcul</label>
-          <select id="no-type" onchange="toggleNormaleInputs()">
-            <option value="le">P(X ≤ x)</option>
-            <option value="ge">P(X ≥ x)</option>
-            <option value="between">P(a ≤ X ≤ b)</option>
-            <option value="exact">f(x) — densité en x</option>
-          </select>
+          <label>URL de l'image</label>
+          <input type="text" id="img-url" placeholder="https://exemple.com/photo.jpg" />
         </div>
-        <div id="no-single-inputs">
-          <div class="input-group">
-            <label>x</label>
-            <input type="number" id="no-x" step="any" value="1" />
-          </div>
+        <button class="calc-btn" onclick="rechercheImageInversee()">Chercher par URL</button>
+        <div class="link-grid" id="img-url-result"></div>
+      </div>
+
+      <div class="card">
+        <h2>Analyse de métadonnées (EXIF)</h2>
+        <p class="hint">Analysez une photo directement dans votre navigateur — le fichier n'est jamais envoyé sur un serveur. Utile pour repérer date, appareil et coordonnées GPS éventuelles.</p>
+        <div class="input-group">
+          <label>Choisir une image locale</label>
+          <input type="file" id="exif-file" accept="image/*" onchange="analyserExif(event)" />
         </div>
-        <div id="no-range-inputs" style="display:none">
-          <div class="input-row">
-            <div class="input-group">
-              <label>a</label>
-              <input type="number" id="no-a" step="any" value="-1" />
-            </div>
-            <div class="input-group">
-              <label>b</label>
-              <input type="number" id="no-b" step="any" value="1" />
-            </div>
-          </div>
-        </div>
-        <button class="calc-btn" onclick="calcNormale()">Calculer</button>
-        <div class="result" id="no-result"></div>
-        <canvas id="no-chart" height="200"></canvas>
+        <img id="exif-preview" class="exif-preview" style="display:none" />
+        <div class="result" id="exif-result"></div>
       </div>
     </section>
 
-    <!-- PROBABILITE CONDITIONNELLE -->
-    <section class="tab-content" id="tab-conditionnelle">
+    <!-- IP & DOMAINE -->
+    <section class="tab-content" id="tab-reseau">
       <div class="card">
-        <h2>Probabilité Conditionnelle</h2>
-        <p class="formula">P(A|B) = P(A∩B) / P(B)</p>
-        <div class="input-row">
-          <div class="input-group">
-            <label>P(A∩B)</label>
-            <input type="number" id="pc-pab" min="0" max="1" step="0.001" value="0.12" />
-          </div>
-          <div class="input-group">
-            <label>P(B)</label>
-            <input type="number" id="pc-pb" min="0" max="1" step="0.001" value="0.3" />
-          </div>
+        <h2>Géolocalisation IP</h2>
+        <p class="hint">Interroge l'API publique ipapi.co pour situer une adresse IP (ou votre propre IP si le champ est vide).</p>
+        <div class="input-group">
+          <label>Adresse IP</label>
+          <input type="text" id="ip-input" placeholder="ex: 8.8.8.8 (laisser vide pour votre IP)" />
         </div>
-        <button class="calc-btn" onclick="calcConditionnelle()">Calculer P(A|B)</button>
-        <div class="result" id="pc-result"></div>
+        <button class="calc-btn" onclick="lookupIp()">Localiser</button>
+        <div class="result" id="ip-result"></div>
       </div>
 
       <div class="card">
-        <h2>Indépendance d'événements</h2>
-        <p class="formula">A et B sont indépendants si P(A∩B) = P(A) × P(B)</p>
-        <div class="input-row">
-          <div class="input-group">
-            <label>P(A)</label>
-            <input type="number" id="in-pa" min="0" max="1" step="0.001" value="0.4" />
-          </div>
-          <div class="input-group">
-            <label>P(B)</label>
-            <input type="number" id="in-pb" min="0" max="1" step="0.001" value="0.3" />
-          </div>
-          <div class="input-group">
-            <label>P(A∩B)</label>
-            <input type="number" id="in-pab" min="0" max="1" step="0.001" value="0.12" />
-          </div>
+        <h2>Fiche WHOIS / RDAP</h2>
+        <p class="hint">Interroge le registre RDAP public pour un nom de domaine (registrar, dates, serveurs DNS).</p>
+        <div class="input-group">
+          <label>Nom de domaine</label>
+          <input type="text" id="domain-input" placeholder="ex: exemple.com" />
         </div>
-        <button class="calc-btn" onclick="calcIndep()">Vérifier l'indépendance</button>
-        <div class="result" id="in-result"></div>
+        <button class="calc-btn" onclick="lookupDomain()">Consulter</button>
+        <div class="result" id="domain-result"></div>
       </div>
     </section>
 
-    <!-- BAYES -->
-    <section class="tab-content" id="tab-bayes">
+    <!-- ANNUAIRE -->
+    <section class="tab-content" id="tab-annuaire">
       <div class="card">
-        <h2>Théorème de Bayes</h2>
-        <p class="formula">P(A|B) = P(B|A) × P(A) / P(B)</p>
-        <div class="input-row">
-          <div class="input-group">
-            <label>P(A) — probabilité a priori</label>
-            <input type="number" id="ba-pa" min="0" max="1" step="0.001" value="0.01" />
-          </div>
-          <div class="input-group">
-            <label>P(B|A) — vraisemblance</label>
-            <input type="number" id="ba-pba" min="0" max="1" step="0.001" value="0.9" />
-          </div>
-          <div class="input-group">
-            <label>P(B|A') — faux positifs</label>
-            <input type="number" id="ba-pbna" min="0" max="1" step="0.001" value="0.05" />
-          </div>
-        </div>
-        <button class="calc-btn" onclick="calcBayes()">Calculer P(A|B)</button>
-        <div class="result" id="ba-result"></div>
-        <div class="bayes-viz" id="ba-viz"></div>
-      </div>
-
-      <div class="card">
-        <h2>Formule des probabilités totales</h2>
-        <p class="formula">P(B) = P(B|A)×P(A) + P(B|A')×P(A')</p>
-        <div class="input-row">
-          <div class="input-group">
-            <label>P(A)</label>
-            <input type="number" id="pt-pa" min="0" max="1" step="0.001" value="0.3" />
-          </div>
-          <div class="input-group">
-            <label>P(B|A)</label>
-            <input type="number" id="pt-pba" min="0" max="1" step="0.001" value="0.6" />
-          </div>
-          <div class="input-group">
-            <label>P(B|A')</label>
-            <input type="number" id="pt-pbna" min="0" max="1" step="0.001" value="0.2" />
-          </div>
-        </div>
-        <button class="calc-btn" onclick="calcProbTotales()">Calculer P(B)</button>
-        <div class="result" id="pt-result"></div>
+        <h2>Annuaire d'outils OSINT</h2>
+        <p class="hint">Sélection de services externes utiles pour la recherche en sources ouvertes, classés par catégorie.</p>
+        <div id="annuaire-content"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Calculateur de Probabilités &mdash; Tous droits réservés</p>
+    <p>OSINT Toolkit &mdash; Recherche en sources ouvertes, à des fins légales uniquement</p>
   </footer>
 
   <script src="script.js"></script>
